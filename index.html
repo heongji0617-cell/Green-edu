@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그린에듀재단</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Pretendard", sans-serif;
+        background: #faf7f2;
+        color: #333;
+        scroll-behavior: smooth;
+    }
+
+    section {
+        height: 100vh;
+        padding: 60px 15%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.8s ease-out;
+    }
+    section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h1, h2 {
+        margin-bottom: 12px;
+    }
+    p, li {
+        line-height: 1.6;
+        font-size: 1.05rem;
+    }
+
+    /* 색상 테마 */
+    .intro { background:#f2e9da; }
+    .learn { background:#f9f6ef; }
+    .checklist { background:#fff8ee; }
+    .quiz { background:#f3efe3; }
+    .campaign { background:#f1e7d8; }
+    .footer { background:#ede4d2; }
+
+    .btn {
+        display: inline-block;
+        background: #d6b98c;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 20px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn:hover { background:#cba874; }
+
+    /* 체크리스트 */
+    .score-box {
+        font-size: 1.2rem;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    /* 퀴즈 */
+    .quiz-item {
+        background:white;
+        padding:15px;
+        border-radius:10px;
+        margin-bottom:10px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ✅ 1. 메인 -->
+<section class="intro">
+    <h1>그린에듀재단</h1>
+    <p>교육을 통해 기후·생태 환경 문제 해결 능력을 기르는 재단입니다.</p>
+    <a href="#learn" class="btn">시작하기</a>
+</section>
+
+<!-- ✅ 2. 환경 학습 콘텐츠 -->
+<section id="learn" class="learn">
+    <h2>환경 학습 콘텐츠</h2>
+    <p>
+        학생들이 기후변화와 생태환경을 쉽게 이해할 수 있도록  
+        교육용 설명, 시각자료, 활동지 등을 제공합니다.
+    </p>
+    <ul>
+        <li>기후변화 개념 설명</li>
+        <li>플라스틱 문제의 원인과 영향</li>
+        <li>해양 생태계 보호 영상</li>
+    </ul>
+</section>
+
+<!-- ✅ 3. 체크리스트 -->
+<section class="checklist">
+    <h2>일상 실천 체크리스트</h2>
+
+    <label><input type="checkbox" onclick="addScore()"> 텀블러 사용하기</label><br>
+    <label><input type="checkbox" onclick="addScore()"> 장바구니 챙기기</label><br>
+    <label><input type="checkbox" onclick="addScore()"> 일회용품 줄이기</label><br>
+
+    <div class="score-box">오늘의 실천 점수: <span id="score">0</span> 점</div>
+</section>
+
+<!-- ✅ 4. 퀴즈 -->
+<section class="quiz">
+    <h2>환경 퀴즈</h2>
+
+    <div class="quiz-item">
+        Q1. 플라스틱이 바다거북에게 위험한 이유는?
+        <button onclick="showAnswer(this, '먹이로 착각해 삼키기 때문입니다.')">정답 보기</button>
+        <p class="answer" style="display:none;"></p>
+    </div>
+
+    <div class="quiz-item">
+        Q2. 기후변화의 주요 원인은 무엇일까요?
+        <button onclick="showAnswer(this, '이산화탄소 증가로 인한 지구 온난화입니다.')">정답 보기</button>
+        <p class="answer" style="display:none;"></p>
+    </div>
+</section>
+
+<!-- ✅ 5. 캠페인 소개 -->
+<section class="campaign">
+    <h2>참여 캠페인</h2>
+    <p>학생과 학교가 함께 참여하는 환경 실천 프로젝트!</p>
+
+    <ul>
+        <li>플라스틱 제로 챌린지</li>
+        <li>1주일 장바구니 실천</li>
+        <li>교실 미니 생태계 만들기</li>
+    </ul>
+</section>
+
+<!-- ✅ 6. 마무리 -->
+<section class="footer">
+    <h2>작은 배움이 지구를 지킵니다.</h2>
+    <a href="#top" class="btn">맨 위로</a>
+</section>
+
+<script>
+    /* 스크롤 애니메이션 */
+    const sections = document.querySelectorAll("section");
+    const reveal = () => {
+        const trigger = window.innerHeight * 0.85;
+        sections.forEach(sec => {
+            if (sec.getBoundingClientRect().top < trigger) {
+                sec.classList.add("visible");
+            }
+        });
+    };
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+
+    /* 체크리스트 점수 */
+    let score = 0;
+    function addScore() {
+        score++;
+        document.getElementById("score").innerText = score;
+    }
+
+    /* 퀴즈 정답 표시 */
+    function showAnswer(btn, text) {
+        const p = btn.nextElementSibling;
+        p.style.display = "block";
+        p.innerText = text;
+        btn.style.display = "none";
+    }
+</script>
+</body>
+</html>
